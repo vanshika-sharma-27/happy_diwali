@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💌 Happy Diwali</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Poppins', 'Times New Roman', Times, serif;
+    background: radial-gradient(circle at top,lightpink, lightpink);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* 🌸 Letter Screen */
+  #intro {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(145deg,plum,purple);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    animation: introGlow 3s infinite alternate;
+  }
+  @keyframes introGlow {
+    from { box-shadow: 0 0 15px #ff6600 inset; }
+    to { box-shadow: 0 0 40px #ffd700 inset; }
+  }
+
+  .letter {
+    column-rule-color:rgb(235, 36, 235);
+    background: rgba(255,255,255,0.08);
+    border: 3px solid #ffcc00;
+    border-radius: 20px;
+    padding: 30px 40px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,215,0,0.4);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .letter h2 {
+    color: #fbff00;
+    text-shadow: 0 0 15px #ff00cc;
+    font-size: 1.7rem;
+  }
+  .letter p {
+    color: #ffcc00;
+    font-size: 1rem;
+    margin: 10px 0 20px;
+  }
+  .openBtn {
+    background: linear-gradient(90deg, #ff00cc, #ffcc00);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 15px #ffcc00;
+  }
+  .openBtn:hover { transform: scale(1.1); }
+
+  /* 🎇 Main Page */
+  #main {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(-45deg,#57025c,#9b12b3,#7614a8,#e30bdf,#48043f);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+  }
+  @keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  .sparkle span {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: #ffd700;
+    border-radius: 50%;
+    animation: fall 5s linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+
+  .card {
+    max-width: 550px;
+    background: rgba(255,255,255,0.1);
+    margin: 80px auto;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 0 25px rgba(255,215,0,0.3);
+    backdrop-filter: blur(8px);
+  }
+
+  h1 {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 20px #ff6600, 0 0 30px #ffd700;
+  }
+
+  p {
+    font-size: 1.4rem;
+    color: cornsilk;
+    line-height: 1.8;
+    font-family: 'Times New Roman', Times, serif;
+  }
+
+  .diya-wrap {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    border: 4px solid #ffcc00;
+    margin: 20px auto;
+    display: flex; justify-content: center; align-items: center;
+    animation: glowCircle 2s infinite alternate;
+  }
+  @keyframes glowCircle {
+    from { box-shadow: 0 0 15px #ff6600; }
+    to { box-shadow: 0 0 35px #ffd700; }
+  }
+
+  .diya {
+    width: 90px;
+    animation: glow 1.5s infinite alternate;
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 10px #ff6600); }
+    to { filter: drop-shadow(0 0 25px #ffcc00); }
+  }
+
+  .from {
+    font-size: 1.3rem;
+    margin-top: 15px;
+    color: #ffcc00;
+    text-shadow: 0 0 10px #ff9900;
+  }
+
+  .btn {
+    background: #ff00cc;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 5px;
+  }
+  .btn:hover {
+    background: #ff3399;
+    transform: scale(1.05);
+  }
+
+  input[type="text"] {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 80%;
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 💌 Intro Screen -->
+<div id="intro">
+  <div class="letter">
+    <h2>💌A Special Letter For You.....💖</h2>
+    <p>Click to open🪔✨</p>
+    <button class="openBtn" id="openLetter">Open Letter</button>
+  </div>
+</div>
+
+<!-- 🎇 Sparkles -->
+<div class="sparkle" id="sparkle"></div>
+
+<!-- 🌸 Main Diwali Card -->
+<div id="main">
+  <div class="card" id="wishCard">
+    <div class="diya-wrap">
+      <img src="diya.jpg" class="diya" alt="diya">
+    </div>
+    <h1>✨ Happy Diwali ✨</h1>
+    <p>May this Diwali light up your life with positivity,  
+    bring endless smiles, love and success to your home.  
+    Keep shining and spreading happiness! 🪔💖</p>
+
+    <div class="from" id="fromText"></div>
+
+    <button class="btn" id="makeYourOwn">💫 Create Your Own Wish</button>
+    <button class="btn" id="copyBtn">📋 Copy This Link</button>
+  </div>
+
+  <div class="card" id="createCard" style="display:none;">
+    <h2>Personalise Your Diwali Wish 🪔</h2>
+    <p>Enter your name below to create your own sharable link 🎁</p>
+    <input type="text" id="userName" placeholder="Enter your name">
+    <br><br>
+    <button class="btn" id="generateBtn">✨ Generate Link</button>
+    <div id="result" style="display:none; margin-top:15px;">
+      <p>Your Diwali wish link 👇</p>
+      <p style="word-wrap:break-word; color:#fff8dc;">🔗 <span id="link"></span></p>
+      <button class="btn" id="copyLinkBtn">📋 Copy Link</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎶 Background Music -->
+<audio id="bgMusic" src="diwali.mp3" loop></audio>
+
+<script>
+  // 🎇 Sparkles
+  const sparkleContainer = document.getElementById("sparkle");
+  for (let i = 0; i < 35; i++) {
+    const span = document.createElement("span");
+    span.style.left = Math.random() * 100 + "vw";
+    span.style.animationDuration = 3 + Math.random() * 5 + "s";
+    sparkleContainer.appendChild(span);
+  }
+
+  // 💌 Show From Name
+  function getParam(name) {
+    return new URLSearchParams(window.location.search).get(name);
+  }
+
+  function showWish() {
+    const from = getParam("from");
+    const text = from
+      ? "💌 With love, " + decodeURIComponent(from)
+      : "💌 With love, Vanshika 💖";
+    document.getElementById("fromText").innerText = text;
+  }
+
+  // 🪔 Letter Open
+  document.getElementById("openLetter").addEventListener("click", () => {
+    const intro = document.getElementById("intro");
+    const main = document.getElementById("main");
+    const music = document.getElementById("bgMusic");
+
+    intro.style.transition = "opacity 1.5s ease";
+    intro.style.opacity = 0;
+
+    setTimeout(() => {
+      intro.style.display = "none";
+      main.style.opacity = 1;
+      music.play().catch(() => {
+        document.body.addEventListener('click', () => music.play(), { once: true });
+      });
+    }, 1500);
+  });
+
+  // 🌟 Link Generator
+  document.getElementById("makeYourOwn").addEventListener("click", () => {
+    document.getElementById("wishCard").style.display = "none";
+    document.getElementById("createCard").style.display = "block";
+  });
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    const name = document.getElementById("userName").value.trim();
+    if (!name) return alert("Please enter your name 💖");
+    const link = location.origin + location.pathname + "?from=" + encodeURIComponent(name);
+    document.getElementById("link").innerText = link;
+    document.getElementById("result").style.display = "block";
+  });
+
+  document.getElementById("copyLinkBtn").addEventListener("click", () => {
+    const text = document.getElementById("link").innerText;
+    navigator.clipboard.writeText(text);
+    alert("Link copied! 🎉 Share your Diwali magic!");
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(window.location.href);
+    alert("Link copied! 💫 Send your Diwali vibes!");
+  });
+
+  showWish();
+</script>
+</body>
+</html>
